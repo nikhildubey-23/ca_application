@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - CA Document Portal{% endblock %}
+
+{% block content %}
+<div class="row min-vh-100 align-items-center">
+    <div class="col-lg-6 mx-auto text-center">
+        <div class="card border-0 shadow-lg">
+            <div class="card-body p-5">
+                <div class="mb-4">
+                    <i class="bi bi-file-earmark-text text-primary" style="font-size: 4rem;"></i>
+                </div>
+                <h1 class="display-4 fw-bold text-primary mb-4">CA Document Portal</h1>
+                <p class="lead text-muted mb-4">
+                    Secure document sharing platform for Chartered Accountants and their clients
+                </p>
+                
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <div class="card h-100 border-0 bg-light">
+                            <div class="card-body">
+                                <i class="bi bi-briefcase text-primary mb-3" style="font-size: 2rem;"></i>
+                                <h5 class="card-title">For Chartered Accountants</h5>
+                                <p class="card-text text-muted">
+                                    Manage clients, upload documents, and streamline your workflow
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100 border-0 bg-light">
+                            <div class="card-body">
+                                <i class="bi bi-people text-success mb-3" style="font-size: 2rem;"></i>
+                                <h5 class="card-title">For Clients</h5>
+                                <p class="card-text text-muted">
+                                    Access your documents securely and download them anytime
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                    {% if current_user.is_authenticated %}
+                        {% if current_user.role == 'CA' %}
+                            <a href="{{ url_for('ca.dashboard') }}" class="btn btn-primary btn-lg px-4 me-md-2">
+                                <i class="bi bi-speedometer2"></i> Go to Dashboard
+                            </a>
+                        {% else %}
+                            <a href="{{ url_for('client.dashboard') }}" class="btn btn-success btn-lg px-4 me-md-2">
+                                <i class="bi bi-folder2-open"></i> My Documents
+                            </a>
+                        {% endif %}
+                    {% else %}
+                        <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg px-4 me-md-2">
+                            <i class="bi bi-box-arrow-in-right"></i> Login
+                        </a>
+                        <a href="{{ url_for('auth.register') }}" class="btn btn-outline-primary btn-lg px-4">
+                            <i class="bi bi-person-plus"></i> Register
+                        </a>
+                    {% endif %}
+                </div>
+                
+                <div class="mt-5">
+                    <div class="row text-start">
+                        <div class="col-md-4 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-shield-check text-primary me-3" style="font-size: 1.5rem;"></i>
+                                <div>
+                                    <h6 class="mb-1">Secure</h6>
+                                    <small class="text-muted">Bank-level encryption</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-clock text-success me-3" style="font-size: 1.5rem;"></i>
+                                <div>
+                                    <h6 class="mb-1">24/7 Access</h6>
+                                    <small class="text-muted">Anytime, anywhere</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-mobile text-info me-3" style="font-size: 1.5rem;"></i>
+                                <div>
+                                    <h6 class="mb-1">Mobile Ready</h6>
+                                    <small class="text-muted">Works on all devices</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

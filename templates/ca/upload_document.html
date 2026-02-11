@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Document - CA Dashboard{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="bi bi-cloud-upload me-2"></i> Upload New Document
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    {{ form.hidden_tag() }}
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.client_id.label(class="form-label") }}
+                            {{ form.client_id(class="form-select") }}
+                            {% if form.client_id.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.client_id.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            {{ form.category.label(class="form-label") }}
+                            {{ form.category(class="form-select") }}
+                            {% if form.category.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.category.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.file.label(class="form-label") }}
+                        {{ form.file(class="form-control", accept=".pdf,.jpg,.jpeg,.png") }}
+                        {% if form.file.errors %}
+                            <div class="text-danger small mt-1">
+                                {% for error in form.file.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        <small class="form-text text-muted">
+                            Accepted formats: PDF, JPG, PNG, JPEG. Maximum file size: 16MB.
+                        </small>
+                    </div>
+                    
+                    <div class="mb-4">
+                        {{ form.description.label(class="form-label") }}
+                        {{ form.description(class="form-control", rows="4", placeholder="Optional description of the document...") }}
+                        {% if form.description.errors %}
+                            <div class="text-danger small mt-1">
+                                {% for error in form.description.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('ca.documents') }}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Back to Documents
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-cloud-upload"></i> Upload Document
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- File Upload Guidelines -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h6 class="mb-0">
+                    <i class="bi bi-info-circle me-2"></i> Upload Guidelines
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Supported File Types</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-file-pdf text-danger"></i> PDF documents</li>
+                            <li><i class="bi bi-file-image text-success"></i> JPEG images</li>
+                            <li><i class="bi bi-file-image text-info"></i> PNG images</li>
+                            <li><i class="bi bi-file-image text-warning"></i> JPG images</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Category Information</h6>
+                        <ul class="small">
+                            <li><strong>GST:</strong> GST returns, invoices, tax documents</li>
+                            <li><strong>ITR:</strong> Income tax returns, Form 16, tax calculations</li>
+                            <li><strong>AUDIT:</strong> Audit reports, balance sheets, financial statements</li>
+                            <li><strong>OTHER:</strong> Any other business documents</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const fileInput = document.querySelector('input[type="file"]');
+    const maxSize = 16 * 1024 * 1024; // 16MB
+    
+    fileInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            if (file.size > maxSize) {
+                alert('File size exceeds 16MB limit. Please choose a smaller file.');
+                fileInput.value = '';
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

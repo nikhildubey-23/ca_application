@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block title %}Client Dashboard - CA Document Portal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>My Documents</h2>
+            <div class="d-flex gap-2">
+                <a href="{{ url_for('client.profile') }}" class="btn btn-outline-primary">
+                    <i class="bi bi-person"></i> Profile
+                </a>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="row mb-4">
+            <div class="col-6 col-md-3 mb-3">
+                <div class="card stats-card">
+                    <div class="card-body text-center">
+                        <i class="bi bi-file-earmark-text text-info mb-2" style="font-size: 1.5rem;"></i>
+                        <h4 class="mb-1">{{ stats.total_documents }}</h4>
+                        <small class="text-muted">Total Documents</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-6 col-md-3 mb-3">
+                <div class="card stats-card">
+                    <div class="card-body text-center">
+                        <i class="bi bi-receipt text-warning mb-2" style="font-size: 1.5rem;"></i>
+                        <h4 class="mb-1">{{ stats.gst_docs }}</h4>
+                        <small class="text-muted">GST Documents</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-6 col-md-3 mb-3">
+                <div class="card stats-card">
+                    <div class="card-body text-center">
+                        <i class="bi bi-cash-stack text-success mb-2" style="font-size: 1.5rem;"></i>
+                        <h4 class="mb-1">{{ stats.itr_docs }}</h4>
+                        <small class="text-muted">ITR Documents</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-6 col-md-3 mb-3">
+                <div class="card stats-card">
+                    <div class="card-body text-center">
+                        <i class="bi bi-clipboard-check text-primary mb-2" style="font-size: 1.5rem;"></i>
+                        <h4 class="mb-1">{{ stats.audit_docs }}</h4>
+                        <small class="text-muted">Audit Documents</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Client Info -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Client Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <strong>Name:</strong> {{ client.name }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Email:</strong> {{ client.email }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Phone:</strong> {{ client.phone or 'Not provided' }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Business:</strong> {{ client.business_name or 'Not provided' }}
+                    </div>
+                    {% if client.gst_number %}
+                    <div class="col-md-6 mb-3">
+                        <strong>GST Number:</strong> {{ client.gst_number }}
+                    </div>
+                    {% endif %}
+                    {% if client.pan_number %}
+                    <div class="col-md-6 mb-3">
+                        <strong>PAN Number:</strong> {{ client.pan_number }}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Documents -->
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Recent Documents</h5>
+                <a href="{{ url_for('client.documents') }}" class="btn btn-sm btn-primary">View All Documents</a>
+            </div>
+            <div class="card-body">
+                {% if recent_documents %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Document Name</th>
+                                    <th>Category</th>
+                                    <th>Uploaded Date</th>
+                                    <th>File Size</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for doc in recent_documents %}
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <i class="bi bi-file-earmark-pdf text-danger me-2"></i>
+                                            <span>{{ doc.original_filename }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-category bg-{{ 'warning' if doc.category == 'GST' else 'success' if doc.category == 'ITR' else 'info' if doc.category == 'AUDIT' else 'secondary' }}">
+                                            {{ doc.category }}
+                                        </span>
+                                    </td>
+                                    <td>{{ doc.created_at.strftime('%d %b %Y') }}</td>
+                                    <td>{{ "%.1f"|format(doc.file_size / 1024) }} KB</td>
+                                    <td>
+                                        <a href="{{ url_for('client.download_document', document_id=doc.id) }}" class="btn btn-sm btn-primary">
+                                            <i class="bi bi-download"></i> Download
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <i class="bi bi-file-earmark-text text-muted" style="font-size: 3rem;"></i>
+                        <p class="text-muted mt-2">No documents shared with you yet</p>
+                        <p class="text-muted">Your CA will upload documents for you to access</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="d-md-none fixed-bottom bg-white border-top">
+    <div class="container-fluid">
+        <div class="row text-center py-2">
+            <div class="col-6">
+                <a href="{{ url_for('client.dashboard') }}" class="text-primary text-decoration-none d-block py-2">
+                    <i class="bi bi-speedometer2 d-block" style="font-size: 1.2rem;"></i>
+                    <small>Dashboard</small>
+                </a>
+            </div>
+            <div class="col-6">
+                <a href="{{ url_for('client.documents') }}" class="text-muted text-decoration-none d-block py-2">
+                    <i class="bi bi-file-earmark-text d-block" style="font-size: 1.2rem;"></i>
+                    <small>All Documents</small>
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Add padding for mobile bottom nav -->
+<style>
+@media (max-width: 768px) {
+    body {
+        padding-bottom: 60px;
+    }
+}
+</style>
+{% endblock %}

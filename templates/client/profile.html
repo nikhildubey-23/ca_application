@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile - Client Portal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <!-- User Profile Card -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-person-circle me-2"></i> User Profile
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 text-center mb-3">
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto" style="width: 100px; height: 100px; font-size: 2rem;">
+                            {{ user.full_name[0].upper() }}
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <table class="table table-borderless">
+                            <tr>
+                                <td class="fw-semibold" width="30%">Full Name:</td>
+                                <td>{{ user.full_name }}</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">Email:</td>
+                                <td>{{ user.email }}</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">Phone:</td>
+                                <td>{{ user.phone or 'Not provided' }}</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">Role:</td>
+                                <td><span class="badge bg-info">{{ user.role }}</span></td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">Member Since:</td>
+                                <td>{{ user.created_at.strftime('%d %B %Y') if user.created_at else 'Unknown' }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Client Information Card -->
+        {% if client %}
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-building me-2"></i> Client Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Client Name</label>
+                        <p class="form-control-plaintext">{{ client.name }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Email</label>
+                        <p class="form-control-plaintext">{{ client.email }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Phone</label>
+                        <p class="form-control-plaintext">{{ client.phone or 'Not provided' }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Business Name</label>
+                        <p class="form-control-plaintext">{{ client.business_name or 'Not provided' }}</p>
+                    </div>
+                    {% if client.gst_number %}
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">GST Number</label>
+                        <p class="form-control-plaintext">{{ client.gst_number }}</p>
+                    </div>
+                    {% endif %}
+                    {% if client.pan_number %}
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">PAN Number</label>
+                        <p class="form-control-plaintext">{{ client.pan_number }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="card mb-4 border-warning">
+            <div class="card-body text-center">
+                <i class="bi bi-exclamation-triangle text-warning" style="font-size: 3rem;"></i>
+                <h5 class="mt-3">No Client Profile Found</h5>
+                <p class="text-muted">Your account is not associated with any client profile. Please contact your Chartered Accountant to complete your profile setup.</p>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Quick Actions -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-lightning me-2"></i> Quick Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <a href="{{ url_for('client.dashboard') }}" class="btn btn-outline-primary w-100">
+                            <i class="bi bi-speedometer2 me-2"></i> Go to Dashboard
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a href="{{ url_for('client.documents') }}" class="btn btn-outline-success w-100">
+                            <i class="bi bi-file-earmark-text me-2"></i> View Documents
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="d-md-none fixed-bottom bg-white border-top">
+    <div class="container-fluid">
+        <div class="row text-center py-2">
+            <div class="col-6">
+                <a href="{{ url_for('client.dashboard') }}" class="text-muted text-decoration-none d-block py-2">
+                    <i class="bi bi-speedometer2 d-block" style="font-size: 1.2rem;"></i>
+                    <small>Dashboard</small>
+                </a>
+            </div>
+            <div class="col-6">
+                <a href="{{ url_for('client.documents') }}" class="text-muted text-decoration-none d-block py-2">
+                    <i class="bi bi-file-earmark-text d-block" style="font-size: 1.2rem;"></i>
+                    <small>Documents</small>
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Add padding for mobile bottom nav -->
+<style>
+@media (max-width: 768px) {
+    body {
+        padding-bottom: 60px;
+    }
+}
+</style>
+{% endblock %}
